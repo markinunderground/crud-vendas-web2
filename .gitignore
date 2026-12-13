@@ -1,0 +1,11 @@
+/target/
+/nbproject/private/
+/.idea/
+/.vscode/
+*.iml
+*.class
+*.log
+.env
+/uploads/
+/crud-vendas-imagens/
+.DS_Store

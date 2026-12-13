@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="primefaces"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+    <f:metadata><ui:insert name="metadata"/></f:metadata>
+    <h:head>
+        <title>Sistema de Vendas — #{titulo}</title>
+        <h:outputStylesheet library="sistema" name="css/admin.css"></h:outputStylesheet>
+    </h:head>
+    <h:body>
+        <div class="container-flex">
+            <header class="header-flex">
+                <a href="#{request.contextPath}"  class="logo">
+                    <h:graphicImage library="sistema" name="img/if_sistemas.png"></h:graphicImage>
+                </a>
+                <h:form>
+                    <p:menubar>
+                        <p:menuitem value="Dashboard" icon="pi pi-gauge" url="index.xhtml"></p:menuitem>
+                        <p:submenu label="Cadastros" icon="pi pi-file-check">
+                            <p:menuitem value="Marcas" icon="pi pi-tag" url="marca.xhtml"/>
+                            <p:menuitem value="Categorias" icon="pi pi-sitemap" url="categoria.xhtml"/>
+                            <p:menuitem value="Produtos" icon="pi pi-box" url="produto.xhtml"/>
+                        </p:submenu>
+                    </p:menubar>
+                </h:form>
+            </header>
+            <main class="main-admin">
+                <div class="conteudo-paginas">
+                    <p:panel>
+                        <f:facet name="header">
+                            <div class="titulo-paginas"><i class="pi pi-arrow-circle-right"></i> #{not empty titulo?titulo:"IF Sistemas"}</div> 
+                        </f:facet>
+                        <p:growl id="mensagens" showDetail="true" life="6000">
+                            <p:autoUpdate></p:autoUpdate>
+                        </p:growl>
+                        <ui:insert></ui:insert>
+                    </p:panel>
+                </div>
+            </main>
+            <footer class="footer-template">
+                IFTM • Programação WEB 2 • Catálogo de Vendas
+            </footer>
+        </div>
+
+    </h:body>
+</html>

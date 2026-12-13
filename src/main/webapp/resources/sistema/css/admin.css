@@ -1,0 +1,82 @@
+:root {
+    --header-bg: rgba(94, 140, 209, 1);
+    --menu-text-color: #fff;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+}
+
+.container-flex {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.main-admin {
+    flex: 1;
+}
+
+.footer-template {
+    border-top: 1px solid rgba(0,0,0,0.2);
+    padding: 10px;
+}
+
+.header-flex {
+    display: flex;
+    align-items: center;
+    background: var(--header-bg);
+    height: 64px;
+    padding: 0 10px;
+}
+
+.logo {
+    display: block;
+}
+.logo img {
+    height: 48px;
+}
+
+.titulo-paginas {
+    padding: 15px 20px;
+    font-size: 1.5em;
+}
+.titulo-paginas i {
+    font-size: 1.3rem;
+}
+.conteudo-paginas {
+        padding: 15px 20px;
+}
+.ui-menubar {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important; /* Optional: removes the border if desired */
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link .ui-menuitem-text {
+    color: var(--menu-text-color);
+}
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link .ui-menuitem-icon {
+    color: var(--menu-text-color);
+}
+/* If you also want the inner lists/items to be transparent */
+.ui-menubar .ui-menu-list, 
+.ui-menubar .ui-menuitem {
+    background:  var(--header-bg)!important;
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link.ui-state-hover {
+     background:  rgba(255, 255, 255, 0.3) !important;
+}
+body {font-family: system-ui, sans-serif; background:#f5f7fa; color:#223047;}
+.container-flex{min-height:100vh;height:auto;}
+.titulo-paginas{font-size:1.15rem;padding:6px 0;}
+.editor,.tabela{margin-top:1.2rem;}
+.form-grid{max-width:850px;}
+.form-grid .ui-inputfield,.form-grid .ui-selectonemenu{max-width:100%;}
+.miniatura{width:76px;height:76px;object-fit:contain;border-radius:5px;background:#f1f4f8;}
+.imagem-preview{width:180px;max-width:100%;height:150px;object-fit:contain;}
+.preview{padding:.6rem 0;}
+.inicio{padding:1rem;}.atalhos{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0;}
+@media(max-width:640px){.conteudo-paginas{padding:8px;}.header-flex{height:auto;min-height:64px;}.form-grid{width:100%;}}
