@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces" xmlns:si="jakarta.faces.composite/sicomp" template="/template.xhtml">
+ <ui:param name="titulo" value="Gerenciar Produtos"/>
+ <ui:define name="metadata"><f:viewAction action="#{produtoBean.abrirPagina}" onPostback="false"/></ui:define>
+ <h:form id="form" enctype="multipart/form-data">
+  <si:toolbarCrud crudBean="#{produtoBean}"/>
+  <p:outputPanel rendered="#{produtoBean.estadoCrud != 'LISTAR'}" styleClass="editor">
+   <p:panelGrid columns="2" layout="grid" styleClass="form-grid" columnClasses="ui-g-12 ui-md-3,ui-g-12 ui-md-9">
+    <p:outputLabel for="nome" value="Nome"/><p:inputText id="nome" value="#{produtoBean.entidade.nome}" required="true" maxlength="120"/>
+    <p:outputLabel for="descricao" value="Descrição"/><p:inputTextarea id="descricao" value="#{produtoBean.entidade.descricao}" rows="4"/>
+    <p:outputLabel for="preco" value="Preço (R$)"/><p:inputNumber id="preco" value="#{produtoBean.entidade.preco}" required="true" decimalPlaces="2" decimalSeparator="," thousandSeparator="." minValue="0.01" maxValue="9999999999.99"/>
+    <p:outputLabel for="quantidadeEstoque" value="Estoque"/><p:inputNumber id="quantidadeEstoque" value="#{produtoBean.entidade.quantidadeEstoque}" required="true" decimalPlaces="0" minValue="0" maxValue="2147483647"/>
+    <p:outputLabel for="marca" value="Marca"/>
+    <p:selectOneMenu id="marca" value="#{produtoBean.entidade.marca}" converter="marcaConverter" required="true" filter="true" filterMatchMode="contains">
+     <f:selectItem itemLabel="Selecione" itemValue="#{null}" noSelectionOption="true"/>
+     <f:selectItems value="#{produtoBean.marcas}" var="m" itemValue="#{m}" itemLabel="#{m.nome}#{m.ativo ? '' : ' (inativa)'}"/>
+    </p:selectOneMenu>
+    <p:outputLabel for="categoria" value="Categoria"/>
+    <p:selectOneMenu id="categoria" value="#{produtoBean.entidade.categoria}" converter="categoriaConverter" required="true" filter="true" filterMatchMode="contains">
+     <f:selectItem itemLabel="Selecione" itemValue="#{null}" noSelectionOption="true"/>
+     <f:selectItems value="#{produtoBean.categorias}" var="c" itemValue="#{c}" itemLabel="#{c.caminho}"/>
+    </p:selectOneMenu>
+    <p:outputLabel value="Imagem"/>
+    <h:panelGroup layout="block">
+     <p:fileUpload id="upload" listener="#{produtoBean.receberImagem}" mode="advanced" auto="true" process="@this" update="preview" multiple="false" accept="image/jpeg,image/png,image/webp" label="Escolher imagem">
+      <p:validateFile sizeLimit="3145728" fileLimit="1" allowTypes="/(\.|\/)([jJ][pP][eE]?[gG]|[pP][nN][gG]|[wW][eE][bB][pP])$/"/>
+     </p:fileUpload>
+     <small>JPG, PNG ou WEBP • até 3 MB.</small>
+     <p:outputPanel id="preview" styleClass="preview">
+      <p:graphicImage value="#{produtoBean.preview}" stream="false" rendered="#{produtoBean.imagemNova}" styleClass="imagem-preview"/>
+      <p:graphicImage value="/imagens/#{produtoBean.entidade.caminhoImagem}" rendered="#{not produtoBean.imagemNova and not empty produtoBean.entidade.caminhoImagem}" styleClass="imagem-preview"/>
+      <h:outputText value="Sem imagem" rendered="#{not produtoBean.imagemNova and empty produtoBean.entidade.caminhoImagem}"/>
+     </p:outputPanel>
+    </h:panelGroup>
+   </p:panelGrid>
+  </p:outputPanel>
+  <p:dataTable id="tabela" value="#{produtoBean.entidades}" var="item" rendered="#{produtoBean.estadoCrud == 'LISTAR'}" paginator="true" rows="10" rowsPerPageTemplate="5,10,20" emptyMessage="Nenhum registro encontrado." reflow="true" styleClass="tabela">
+   <p:column headerText="ID" sortBy="#{item.id}" style="width:5rem"><h:outputText value="#{item.id}"/></p:column>
+   <p:column headerText="Imagem" style="width:7rem"><p:graphicImage value="/imagens/#{item.caminhoImagem}" rendered="#{not empty item.caminhoImagem}" styleClass="miniatura"/><h:outputText value="—" rendered="#{empty item.caminhoImagem}"/></p:column>
+   <p:column headerText="Nome" sortBy="#{item.nome}" filterBy="#{item.nome}" filterMatchMode="contains"><h:outputText value="#{item.nome}"/></p:column>
+   <p:column headerText="Preço" sortBy="#{item.preco}" filterBy="#{item.preco}" filterMatchMode="contains"><h:outputText value="#{item.preco}"><f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/></h:outputText></p:column>
+   <p:column headerText="Estoque" sortBy="#{item.quantidadeEstoque}" filterBy="#{item.quantidadeEstoque}" filterMatchMode="contains"><h:outputText value="#{item.quantidadeEstoque}"/></p:column>
+   <p:column headerText="Marca" sortBy="#{item.marca.nome}" filterBy="#{item.marca.nome}" filterMatchMode="contains"><h:outputText value="#{item.marca.nome}"/></p:column>
+   <p:column headerText="Categoria" sortBy="#{item.categoria.caminho}" filterBy="#{item.categoria.caminho}" filterMatchMode="contains"><h:outputText value="#{item.categoria.caminho}"/></p:column>
+   <p:column headerText="Ações" style="width:11rem">
+    <p:commandButton value="Editar" icon="pi pi-pencil" actionListener="#{produtoBean.editar(item)}" process="@this" update="@form" resetValues="true" styleClass="ui-button-secondary"/>
+    <p:commandButton icon="pi pi-trash" title="Excluir" actionListener="#{produtoBean.deletar(item)}" process="@this" update="@form" styleClass="ui-button-danger" style="margin-left:.4rem">
+     <p:confirm header="Confirmar exclusão" message="Deseja excluir este registro?" icon="pi pi-exclamation-triangle"/>
+    </p:commandButton>
+   </p:column>
+  </p:dataTable>
+  <p:confirmDialog global="true" responsive="true" width="360">
+   <p:commandButton value="Cancelar" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+   <p:commandButton value="Excluir" type="button" styleClass="ui-confirmdialog-yes ui-button-danger"/>
+  </p:confirmDialog>
+ </h:form>
+</ui:composition>
