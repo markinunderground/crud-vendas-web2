@@ -11,18 +11,15 @@
 
     <!-- IMPLEMENTATION -->
     <cc:implementation>
-        <p:toolbar>
-            <p:toolbarGroup>
-                <p:commandButton value="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'Listar':'Voltar'}" 
+        <p:toolbar id="barra">
+            <p:toolbarGroup id="acoes">
+                <p:commandButton id="listar" value="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'Listar':'Voltar'}"
                                  icon="pi pi-#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'search':'arrow-left'}"
                                  actionListener="#{cc.attrs.crudBean.listar()}" process="@this" resetValues="true" update="@form">
                 </p:commandButton>
-                <p:spacer width="5px"></p:spacer>
-                <p:commandButton value="Novo" icon="pi pi-file" actionListener="#{cc.attrs.crudBean.novo()}" process="@this" resetValues="true" rendered="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'}" update="@form"></p:commandButton>
-                <p:commandButton value="Salvar" icon="pi pi-save" rendered="#{cc.attrs.crudBean.estadoCrud != 'LISTAR'}" actionListener="#{cc.attrs.crudBean.salvar()}" process="@form" update="@form"></p:commandButton>
-            </p:toolbarGroup>
-            <p:toolbarGroup align="right">
-                <cc:insertChildren></cc:insertChildren>
+                <p:spacer id="espaco" width="5px"></p:spacer>
+                <p:commandButton id="novo" value="Novo" icon="pi pi-file" actionListener="#{cc.attrs.crudBean.novo()}" process="@this" resetValues="true" rendered="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'}" update="@form"></p:commandButton>
+                <p:commandButton id="salvar" value="Salvar" icon="pi pi-save" rendered="#{cc.attrs.crudBean.estadoCrud != 'LISTAR'}" actionListener="#{cc.attrs.crudBean.salvar()}" process="@form" update="@form"></p:commandButton>
             </p:toolbarGroup>
         </p:toolbar>
     </cc:implementation>

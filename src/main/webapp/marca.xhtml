@@ -3,7 +3,7 @@
  <ui:param name="titulo" value="Gerenciar Marcas"/>
  <ui:define name="metadata"><f:viewAction action="#{marcaBean.abrirPagina}" onPostback="false"/></ui:define>
  <h:form id="form" >
-  <si:toolbarCrud crudBean="#{marcaBean}"/>
+  <si:toolbarCrud id="toolbar" crudBean="#{marcaBean}"/>
   <p:outputPanel rendered="#{marcaBean.estadoCrud != 'LISTAR'}" styleClass="editor">
    <p:panelGrid columns="2" layout="grid" styleClass="form-grid" columnClasses="ui-g-12 ui-md-3,ui-g-12 ui-md-9">
     <p:outputLabel for="nome" value="Nome"/><p:inputText id="nome" value="#{marcaBean.entidade.nome}" required="true" maxlength="120"/>
@@ -17,8 +17,8 @@
    <p:column headerText="Descrição" sortBy="#{item.descricao}" filterBy="#{item.descricao}" filterMatchMode="contains"><h:outputText value="#{item.descricao}"/></p:column>
    <p:column headerText="Ativa" sortBy="#{item.ativo}" filterBy="#{item.ativo}" filterMatchMode="contains"><h:outputText value="#{item.ativo ? 'Sim' : 'Não'}"/></p:column>
    <p:column headerText="Ações" style="width:11rem">
-    <p:commandButton value="Editar" icon="pi pi-pencil" actionListener="#{marcaBean.editar(item)}" process="@this" update="@form" resetValues="true" styleClass="ui-button-secondary"/>
-    <p:commandButton icon="pi pi-trash" title="Excluir" actionListener="#{marcaBean.deletar(item)}" process="@this" update="@form" styleClass="ui-button-danger" style="margin-left:.4rem">
+    <p:commandButton id="editar" value="Editar" icon="pi pi-pencil" actionListener="#{marcaBean.editar(item)}" process="@this" update="@form" resetValues="true" styleClass="ui-button-secondary"/>
+    <p:commandButton id="excluir" icon="pi pi-trash" title="Excluir" actionListener="#{marcaBean.deletar(item)}" process="@this" update="@form" styleClass="ui-button-danger" style="margin-left:.4rem">
      <p:confirm header="Confirmar exclusão" message="Deseja excluir este registro?" icon="pi pi-exclamation-triangle"/>
     </p:commandButton>
    </p:column>

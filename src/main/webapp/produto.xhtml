@@ -3,7 +3,7 @@
  <ui:param name="titulo" value="Gerenciar Produtos"/>
  <ui:define name="metadata"><f:viewAction action="#{produtoBean.abrirPagina}" onPostback="false"/></ui:define>
  <h:form id="form" enctype="multipart/form-data">
-  <si:toolbarCrud crudBean="#{produtoBean}"/>
+  <si:toolbarCrud id="toolbar" crudBean="#{produtoBean}"/>
   <p:outputPanel rendered="#{produtoBean.estadoCrud != 'LISTAR'}" styleClass="editor">
    <p:panelGrid columns="2" layout="grid" styleClass="form-grid" columnClasses="ui-g-12 ui-md-3,ui-g-12 ui-md-9">
     <p:outputLabel for="nome" value="Nome"/><p:inputText id="nome" value="#{produtoBean.entidade.nome}" required="true" maxlength="120"/>
@@ -11,12 +11,12 @@
     <p:outputLabel for="preco" value="Preço (R$)"/><p:inputNumber id="preco" value="#{produtoBean.entidade.preco}" required="true" decimalPlaces="2" decimalSeparator="," thousandSeparator="." minValue="0.01" maxValue="9999999999.99"/>
     <p:outputLabel for="quantidadeEstoque" value="Estoque"/><p:inputNumber id="quantidadeEstoque" value="#{produtoBean.entidade.quantidadeEstoque}" required="true" decimalPlaces="0" minValue="0" maxValue="2147483647"/>
     <p:outputLabel for="marca" value="Marca"/>
-    <p:selectOneMenu id="marca" value="#{produtoBean.entidade.marca}" converter="marcaConverter" required="true" filter="true" filterMatchMode="contains">
+    <p:selectOneMenu id="marca" value="#{produtoBean.entidade.marca}" converter="marcaConverter" required="true" filter="true" filterMatchMode="contains" appendTo="@(body)">
      <f:selectItem itemLabel="Selecione" itemValue="#{null}" noSelectionOption="true"/>
      <f:selectItems value="#{produtoBean.marcas}" var="m" itemValue="#{m}" itemLabel="#{m.nome}#{m.ativo ? '' : ' (inativa)'}"/>
     </p:selectOneMenu>
     <p:outputLabel for="categoria" value="Categoria"/>
-    <p:selectOneMenu id="categoria" value="#{produtoBean.entidade.categoria}" converter="categoriaConverter" required="true" filter="true" filterMatchMode="contains">
+    <p:selectOneMenu id="categoria" value="#{produtoBean.entidade.categoria}" converter="categoriaConverter" required="true" filter="true" filterMatchMode="contains" appendTo="@(body)">
      <f:selectItem itemLabel="Selecione" itemValue="#{null}" noSelectionOption="true"/>
      <f:selectItems value="#{produtoBean.categorias}" var="c" itemValue="#{c}" itemLabel="#{c.caminho}"/>
     </p:selectOneMenu>
@@ -43,8 +43,8 @@
    <p:column headerText="Marca" sortBy="#{item.marca.nome}" filterBy="#{item.marca.nome}" filterMatchMode="contains"><h:outputText value="#{item.marca.nome}"/></p:column>
    <p:column headerText="Categoria" sortBy="#{item.categoria.caminho}" filterBy="#{item.categoria.caminho}" filterMatchMode="contains"><h:outputText value="#{item.categoria.caminho}"/></p:column>
    <p:column headerText="Ações" style="width:11rem">
-    <p:commandButton value="Editar" icon="pi pi-pencil" actionListener="#{produtoBean.editar(item)}" process="@this" update="@form" resetValues="true" styleClass="ui-button-secondary"/>
-    <p:commandButton icon="pi pi-trash" title="Excluir" actionListener="#{produtoBean.deletar(item)}" process="@this" update="@form" styleClass="ui-button-danger" style="margin-left:.4rem">
+    <p:commandButton id="editar" value="Editar" icon="pi pi-pencil" actionListener="#{produtoBean.editar(item)}" process="@this" update="@form" resetValues="true" styleClass="ui-button-secondary"/>
+    <p:commandButton id="excluir" icon="pi pi-trash" title="Excluir" actionListener="#{produtoBean.deletar(item)}" process="@this" update="@form" styleClass="ui-button-danger" style="margin-left:.4rem">
      <p:confirm header="Confirmar exclusão" message="Deseja excluir este registro?" icon="pi pi-exclamation-triangle"/>
     </p:commandButton>
    </p:column>
