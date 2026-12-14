@@ -1,8 +1,13 @@
 # Sistema de Vendas — CRUD WEB 2
 
-Atividade prática de Programação WEB 2 — IFTM, professor Danilo Souza Almeida.
+Atividade prática individual de Programação WEB 2.
 
-**Integrantes:** preencher com os nomes reais antes da entrega.
+- **Aluno:** Markus Vinicius Carvalho de Abreu
+- **Curso:** Análise e Desenvolvimento de Sistemas (ADS)
+- **Instituição:** Instituto Federal do Triângulo Mineiro (IFTM) — Campus Paracatu
+- **Professor:** Danilo Souza Almeida
+
+**Créditos:** projeto desenvolvido a partir da base fornecida pelo professor, com colaboração de Pedro nas correções dos CRUDs e apoio de inteligência artificial no desenvolvimento e na documentação.
 
 ## Objetivo
 
@@ -35,7 +40,16 @@ Java 17+, Maven 3.9+, Jakarta Faces 4.0, PrimeFaces 15, Weld CDI 5, Hibernate OR
 
 5. Acesse `http://localhost:8080/ppw2-java-web-maven/`. Cadastre marcas e categorias antes de cadastrar produtos. Para parar, use Ctrl+C no terminal do servidor.
 
-Também é possível abrir a pasta do projeto no NetBeans como Maven Web Application, registrar um servidor Tomcat 10.1 e executar. Nesse caso, o processo do servidor deve herdar as variáveis de ambiente acima (reinicie a IDE após configurá-las no sistema).
+### Alternativa: execução pelo NetBeans
+
+1. Instale o Java, o NetBeans com suporte Maven, o PostgreSQL (com pgAdmin) e extraia o Tomcat 10.1.
+2. Prepare o banco `crud_vendas` conforme o passo 2 acima.
+3. Crie a variável de ambiente de usuário `DB_PASSWORD` com a senha do seu PostgreSQL. As demais variáveis podem manter os valores padrão da tabela abaixo. Reinicie o NetBeans e o Tomcat após configurar a variável.
+4. No NetBeans, cadastre o Tomcat em **Services > Servers > Add Server**. Selecione a pasta principal do Tomcat (a que contém `bin` e `conf`).
+5. Em **File > Open Project**, selecione a pasta que contém o `pom.xml`.
+6. Nas propriedades do projeto, em **Run**, selecione o Tomcat e Jakarta EE 10 Web. Mantenha o contexto `/ppw2-java-web-maven`.
+7. Execute **Clean and Build** e, após `BUILD SUCCESS`, pressione **F6** (Run).
+8. Acesse `http://localhost:8080/ppw2-java-web-maven/`. O Maven integrado ao NetBeans pode ser utilizado sem configurar o comando `mvn` no PATH.
 
 ### Configuração
 
@@ -76,18 +90,26 @@ O sistema é um exercício local de catálogo, sem autenticação ou controle de
 
 ## Validação e capturas de tela
 
-Consulte `docs/ROTEIRO_TESTES.md`. O código passou por revisão estrutural e testes locais do componente de imagem com Java puro, mas o servidor, PostgreSQL, dependências Maven e a interface ainda precisam ser validados no ambiente de execução real. Após executar, salve capturas reais em `docs/capturas/` e inclua os links no README, conforme a exigência do professor. Não foram geradas capturas simuladas.
+A versão corrigida foi compilada e executada no ambiente local do aluno com Java 21, NetBeans, PostgreSQL 17 e Tomcat 10.1. O aluno confirmou o funcionamento dos CRUDs de marcas, categorias e produtos. Para reproduzir os testes, consulte [docs/ROTEIRO_TESTES.md](docs/ROTEIRO_TESTES.md).
 
-## GitHub
+### Página inicial
 
-O ZIP contém um repositório Git local com commits de implementação separados por etapas. Para conferir o histórico, execute `git log --oneline`. Crie um repositório vazio no GitHub (sem README inicial), ajuste a identificação dos integrantes, acrescente capturas reais, faça um novo commit e publique:
+![Página inicial do sistema](docs/Screenshots/telaInicial.png)
 
-```bash
-git status
-git add README.md docs/
-git commit -m "docs: registrar integrantes e evidências de execução"
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-git push -u origin main
-```
+### Gerenciamento de marcas
 
-Submeta o link do repositório no AVA. Não publique credenciais, a pasta `target` nem arquivos locais de uploads.
+![Listagem de marcas](docs/Screenshots/Marcas.png)
+
+### Gerenciamento de categorias
+
+![Categorias e subcategorias](docs/Screenshots/Categorias.png)
+
+### Gerenciamento de produtos
+
+![Listagem de produtos e imagens](docs/Screenshots/Produtos.png)
+
+## Versionamento e entrega
+
+O código é versionado com Git. O histórico pode ser consultado com `git log --oneline`. Os scripts SQL de criação e carga inicial estão na pasta `sql/`. O arquivo `.gitignore` exclui arquivos de compilação, configurações locais e diretórios de imagens enviadas.
+
+Não publique senhas, arquivos `.env`, a pasta `target` ou arquivos locais de uploads.
